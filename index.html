@@ -53,6 +53,11 @@
         color: inherit;
       }
 
+      a:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 3px;
+      }
+
       .wrap {
         margin: 0 auto;
         max-width: 72rem;
@@ -61,6 +66,15 @@
       }
 
       header {
+        backdrop-filter: blur(12px);
+        background: rgb(247 248 251 / 0.9);
+        border-bottom: 1px solid rgb(217 226 239 / 0.8);
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+
+      header .wrap {
         align-items: center;
         display: flex;
         justify-content: space-between;
@@ -70,6 +84,10 @@
 
       header a {
         text-decoration: none;
+      }
+
+      section {
+        scroll-margin-top: 5rem;
       }
 
       .brand {
@@ -243,6 +261,8 @@
         border: 1px solid var(--line);
         border-radius: 0.5rem;
         box-shadow: 0 1px 8px rgb(15 23 42 / 0.06);
+        display: flex;
+        flex-direction: column;
         padding: 1.5rem;
       }
 
@@ -263,7 +283,8 @@
         color: var(--blue);
         display: inline-flex;
         font-weight: 800;
-        margin-top: 1.25rem;
+        margin-top: auto;
+        padding-top: 1.25rem;
         text-decoration-color: var(--gold);
         text-decoration-thickness: 2px;
         text-underline-offset: 0.25rem;
@@ -344,13 +365,15 @@
     </style>
   </head>
   <body>
-    <header class="wrap">
-      <a class="brand" href="#top">Kin Fung Chan</a>
-      <nav aria-label="Primary navigation">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-      </nav>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="#top">Kin Fung Chan</a>
+        <nav aria-label="Primary navigation">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
     </header>
 
     <main>
