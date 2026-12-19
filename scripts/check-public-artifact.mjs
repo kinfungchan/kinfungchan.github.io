@@ -14,6 +14,7 @@ const allowedFiles = new Set([
   "kin-fung-chan-headshot.webp",
   "mesh-mascot.png",
   "portfolio.css",
+  "theme.js",
   "scripts/check-public-artifact.mjs",
   "scripts/check-sensitive-files.mjs",
 ]);

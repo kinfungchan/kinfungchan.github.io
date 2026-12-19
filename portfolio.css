@@ -297,3 +297,45 @@ h2 {
   html { scroll-behavior: auto; }
   .button, .paper-link { transition: none; }
 }
+
+/* The visitor can override their system preference with the header button. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #edf0ff;
+  --muted: #c1c9df;
+  --paper: #141b2e;
+  --white: #232d46;
+  --yellow: #ffd645;
+  --blue: #aab9ff;
+  --pale-blue: #1c2740;
+  --rule: #596986;
+}
+.theme-toggle {
+  flex: none;
+  padding: .36rem .7rem;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font: 700 .875rem var(--mono);
+  cursor: pointer;
+}
+.theme-toggle:hover { text-decoration: underline; text-underline-offset: .25em; }
+.theme-toggle:focus-visible { outline: 3px dashed currentColor; outline-offset: 4px; }
+.theme-to-light { display: none; }
+[data-theme="dark"] .theme-to-dark { display: none; }
+[data-theme="dark"] .theme-to-light { display: inline; }
+[data-theme="dark"] .button.primary,
+[data-theme="dark"] .button:hover,
+[data-theme="dark"] .paper-link:hover,
+[data-theme="dark"] .nav-contact:hover,
+[data-theme="dark"] .project-motif,
+[data-theme="dark"] .contact-list a:hover,
+[data-theme="dark"] .skip-link { color: #122453; }
+[data-theme="dark"] .wave { background: #394e9e; color: #fff; }
+[data-theme="dark"] .shell { background: var(--white); }
+[data-theme="dark"] .contact { background: #0c1222; color: #edf0ff; }
+[data-theme="dark"] .mesh-board { background-color: #263caa; }
+[data-theme="dark"] ::selection { color: #122453; }
+@media (max-width: 35rem) {
+  .theme-toggle { padding-inline: .4rem; }
+}
