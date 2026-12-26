@@ -13,6 +13,7 @@ const allowedFiles = new Set([
   "index.html",
   "kin-fung-chan-headshot.webp",
   "mesh-mascot.png",
+  "mesh-motion.js",
   "portfolio.css",
   "theme.js",
   "scripts/check-public-artifact.mjs",
