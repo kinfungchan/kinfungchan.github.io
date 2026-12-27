@@ -340,30 +340,20 @@ h2 {
   .theme-toggle { padding-inline: .4rem; }
 }
 
-/* Connected quadrilateral elements respond to the reader's scroll position. */
-.mesh-interlude { overflow: hidden; background: var(--paper); }
-.mesh-interlude-inner {
-  display: grid;
-  grid-template-columns: 7rem minmax(0, 1fr) 4rem;
-  align-items: center;
-  gap: 1.5rem;
-  min-height: 7.5rem;
-  border-top: 1px solid var(--rule);
+/* A decorative field of independent quadrilateral elements. */
+.floating-elements {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
 }
-.mesh-interlude-label, .mesh-interlude-index {
-  color: var(--muted);
-  font: 700 .7rem/1.45 var(--mono);
-  letter-spacing: .06em;
-  text-transform: uppercase;
-}
-.mesh-interlude-index { text-align: right; }
-.scroll-mesh { display: block; width: 100%; height: 7.5rem; overflow: visible; }
-.mesh-cell { fill: var(--pale-blue); stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.mesh-cell-accent { fill: var(--yellow); }
-.mesh-node { fill: var(--ink); }
-@media (max-width: 35rem) {
-  .mesh-interlude-inner { grid-template-columns: 4.5rem minmax(0, 1fr); gap: .6rem; min-height: 5.5rem; }
-  .mesh-interlude-label { font-size: .6rem; }
-  .mesh-interlude-index { display: none; }
-  .scroll-mesh { height: 5.5rem; }
-}
+.floating-element { opacity: .2; }
+.floating-element polygon { fill: var(--yellow); stroke: var(--ink); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.floating-element:nth-child(3n) polygon { fill: var(--pale-blue); }
+.floating-element circle { fill: var(--ink); }
+.header-inner, .hero-copy, .mesh-figure, .projects-band > .wrap,
+.about > *, .contact-inner { position: relative; z-index: 2; }
+@media (max-width: 35rem) { .floating-element { opacity: .14; } }
